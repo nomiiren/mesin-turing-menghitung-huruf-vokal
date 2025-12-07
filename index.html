@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Mesin Turing - Hitung Huruf Vokal</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url("bg2.jpg") no-repeat center center fixed;
+            background-size: cover;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            background: rgba(35, 200, 255, 0.844) center/cover;
+            width: 500px;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+            transition: 0.2s;
+        }
+
+        .container:hover {
+            transform: scale(1.01);
+        }
+
+        input, button {
+            padding: 12px;
+            width: 98%;
+            margin-top: 12px;
+            border-radius: 6px;
+            border: 1px solid #ebeaea;
+        }
+
+        h2 {
+            color: rgb(255, 255, 255);
+            text-align: center;
+        }
+
+        button {
+            background: #0017c565;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #b63232;
+        }
+
+        #result {
+            margin-top: 20px;
+            padding: 15px;
+            background: #ffffff;
+            border-radius: 8px;
+            min-height: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Mesin Turing - Hitung Huruf Vokal</h2>
+
+        <input type="text" id="inputText" placeholder="Masukkan kata...">
+        <button onclick="runTuring()">Hitung Vokal</button>
+
+        <div id="result"></div>
+    </div>
+
+    <script>
+        class TuringMachine {
+            constructor(input) {
+                this.tape = input.toLowerCase().split("").concat(["_"]);
+                this.head = 0;
+                this.state = "q0";
+                this.vowel_count = 0;
+            }
+
+            step() {
+                let symbol = this.tape[this.head];
+
+                if (this.state === "q0") {
+                    if ("aiueo".includes(symbol)) {
+                        this.vowel_count++;
+                        this.head++;
+                    } else if (symbol === "_") {
+                        this.state = "qAccept";
+                    } else {
+                        this.head++;
+                    }
+                }
+
+                return this.state !== "qAccept";
+            }
+
+            run() {
+                while (this.step());
+                return this.vowel_count;
+            }
+        }
+
+        function runTuring() {
+            let text = document.getElementById("inputText").value;
+
+            let tm = new TuringMachine(text);
+            let result = tm.run();
+
+            document.getElementById("result").innerHTML =
+                "<b>Input:</b> " + text + "<br>" +
+                "<b>Jumlah Vokal:</b> " + result;
+        }
+    </script>
+
+</body>
+</html>
